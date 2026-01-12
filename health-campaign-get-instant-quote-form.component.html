@@ -1,0 +1,125 @@
+<div class="instant-quote-form-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="instant-quote-form-container" (click)="$event.stopPropagation()">
+        <!-- Form Section -->
+        <form [formGroup]="quoteForm" (ngSubmit)="onSubmit()" class="instant-quote-form">
+
+            <!-- Gender Selection -->
+            <div class="form-section">
+                <label class="section-label">Select Gender</label>
+                <div class="gender-options">
+                    <label class="gender-option" [class.selected]="quoteForm.get('gender')?.value === 'male'">
+                        <input type="radio" formControlName="gender" value="male" hidden>
+                        <div class="gender-content">
+                            <span class="gender-text">Male</span>
+                        </div>
+                    </label>
+
+                    <label class="gender-option" [class.selected]="quoteForm.get('gender')?.value === 'female'">
+                        <input type="radio" formControlName="gender" value="female" hidden>
+                        <div class="gender-content">
+                            <span class="gender-text">Female</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Name Input -->
+            <div class="form-section">
+                <label class="section-label">Your Name</label>
+                <div class="input-group">
+                    <input type="text" formControlName="fullName" placeholder="Enter your full name"
+                        [class.invalid]="isSubmitted && quoteForm.get('fullName')?.invalid" class="form-input">
+                    <div class="error-message" *ngIf="isSubmitted && quoteForm.get('fullName')?.invalid">
+                        Please enter your full name
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-section">
+                <label class="section-label">Date of Birth</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dateOfBirth" [max]="todayDate"
+                        [class.invalid]="isSubmitted && quoteForm.get('dateOfBirth')?.invalid" class="form-input">
+                    <div class="error-message" *ngIf="isSubmitted && quoteForm.get('dateOfBirth')?.invalid">
+                        Please select your date of birth
+                    </div>
+                    <div class="age-display" *ngIf="quoteForm.get('dateOfBirth')?.value">
+                        Age: {{getAge(quoteForm.get('dateOfBirth')?.value)}} years
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="form-section">
+                <label class="section-label">Mobile Number</label>
+                <div class="mobile-input-group">
+                    <div class="country-code">
+                        <span class="country-flag">🇮🇳</span>
+                        <span class="code">+91</span>
+                    </div>
+                    <input type="tel" formControlName="mobileNumber" placeholder="Enter 10-digit mobile number"
+                        maxlength="10" [class.invalid]="isSubmitted && quoteForm.get('mobileNumber')?.invalid"
+                        class="mobile-input">
+                </div>
+                <div class="error-message" *ngIf="isSubmitted && quoteForm.get('mobileNumber')?.invalid">
+                    Please enter a valid 10-digit mobile number
+                </div>
+            </div>
+
+            <!--email field-->
+            <div class="form-section">
+                <label class="section-label">Email</label>
+                <div class="input-group">
+                    <input type="email" formControlName="email" placeholder="Enter your email address"
+                        class="form-input" [class.invalid]="isSubmitted && quoteForm.get('email')?.invalid" />
+                    <div class="error-message" *ngIf="isSubmitted && quoteForm.get('email')?.invalid">
+                        Please enter a valid email address
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="recaptcha-box" (click)="onCheckboxClick()">
+                    <div class="left-wrapper">
+                        <div class="checkbox" [class.checked]="checkboxChecked"></div>
+                        <span class="label">Verify you are human</span>
+                    </div>
+
+                    <div class="right-wrapper">
+                        <img class="logo" src="https://www.gstatic.com/recaptcha/api2/logo_48.png" />
+
+                        <div class="text-wrapper">
+                            <span class="recaptcha-text">reCAPTCHA</span>
+                            <span class="terms-text">Privacy - Terms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Terms and Conditions -->
+            <div class="terms-section">
+                <div class="terms-checkbox">
+                    <label>
+                        <input type="checkbox" formControlName="termsAccepted">
+                        <span class="checkbox-label">
+                            By clicking on "Get Instant Quote" you agree to our
+                            <a href="https://www.renewbuyinsurance.com/privacy-policy" class="terms-link">Privacy
+                                Policy</a> and
+                            <a href="https://www.renewbuyinsurance.com/terms-conditions" class="terms-link">Terms of
+                                use</a>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" [disabled]="loading||quoteForm.invalid||!checkboxChecked">
+                    <span *ngIf="!loading">Request a Call</span>
+                    <span *ngIf="loading" class="loading-spinner">
+                        <div class="spinner"></div>
+                        Generating Quote...
+                    </span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

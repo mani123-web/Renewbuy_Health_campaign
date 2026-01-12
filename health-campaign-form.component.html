@@ -1,0 +1,218 @@
+<div *ngIf="isLoading" class="overlay-loader">
+  <img src="./rb_assets/assets/animations/web_loader.gif" alt="Loading..." class="loader-gif" />
+</div>
+<div class="campaign-form" id="heroSection">
+  <div class="motor-car-insurance-container container" [ngClass]="{ 'for-mobile': mobileApp }">
+    <div class="row">
+      <!-- car-insurance-left-start -->
+      <div class="col-12 col-lg-12 card-margin">
+        <div class="title text-center text-md-start" [innerHtml]="title"></div>
+        <div class="subtitle text-center text-md-start">
+          <div [innerHtml]="subtitle"></div>
+          <div [innerHtml]="discount"></div>
+        </div>
+        <div class="row motor-column-reverse">
+          <div class="left-section col-lg-4">
+            <div class="card">
+              <div class="row align-items-center pt-3 pb-3 px-0 px-md-3">
+                <div class="col-12">
+                  <form class="form-container" [formGroup]="campaignForm"
+                    (ngSubmit)="onSubmitcampaignForm(campaignForm.valid)" (keydown.enter)="submitOnEntercampaignForm()">
+                    <div class="mb-3">
+                      <input type="text" class="form-control p-3 input-box" formControlName="full_name" id="fullName"
+                        placeholder="Enter Full Name" />
+                      <!-- Error start  -->
+                      <div *ngIf="
+                      campaignForm?.get('full_name')?.invalid &&
+                            (campaignForm?.get('full_name')?.dirty ||
+                            campaignForm?.get('full_name')?.touched)
+                          " class="error-message px-3">
+                        <div *ngIf="
+                        campaignForm?.get('full_name')?.errors?.[
+                                'required'
+                              ]
+                            ">
+                          Name is required.
+                        </div>
+                        <div *ngIf="
+                        campaignForm?.get('full_name')?.errors?.[
+                                'pattern'
+                              ]
+                            ">
+                          Only Alphabet is allowed.
+                        </div>
+                        <div *ngIf="
+                        campaignForm
+                                ?.get('full_name')
+                                ?.hasError('minlength')
+                            ">
+                          Min. 3 character required
+                        </div>
+                      </div>
+                      <!-- Error end  -->
+                    </div>
+                    <div class="mb-3">
+                      <input type="text" class="form-control p-3 input-box" formControlName="contactNumber"
+                        id="contactNumber" maxlength="10" appAcceptOnlyDigit placeholder="Enter Phone Number" />
+                      <!-- Error start  -->
+                      <div *ngIf="
+                      campaignForm?.get('contactNumber')?.invalid &&
+                            (campaignForm?.get('contactNumber')?.dirty ||
+                            campaignForm?.get('contactNumber')?.touched)
+                          " class="error-message px-3">
+                        <div *ngIf="
+                              campaignForm?.get('contactNumber')?.errors?.[
+                                'required'
+                              ]
+                            ">
+                          Mobile number field is required.
+                        </div>
+                        <div *ngIf="
+                        campaignForm?.get('contactNumber')?.errors?.[
+                                'pattern'
+                              ] ||
+                              campaignForm?.get('contactNumber')?.errors?.[
+                                'maxlength'
+                              ] ||
+                              campaignForm?.get('mobile_number')?.errors?.[
+                                'minlength'
+                              ]
+                            ">
+                          Please enter a valid mobile number.
+                        </div>
+                      </div>
+                      <!-- Error end  -->
+                    </div>
+                    <div>
+                      <div class="mb-3 position-relative">
+                        <input type="text" class="form-control p-3 input-box pincode-input" formControlName="email"
+                          placeholder="Enter Email" />
+                        <div *ngIf="
+                        campaignForm?.get('email')?.invalid &&
+                              (campaignForm?.get('email')?.dirty ||
+                              campaignForm?.get('email')?.touched)
+                            " class="error-message px-3">
+                          <div *ngIf="
+                          campaignForm?.get('email')?.errors?.[
+                                  'required'
+                                ]
+                              ">
+                            Email field is required.
+                          </div>
+                          <div *ngIf="
+                          campaignForm?.get('email')?.errors?.['pattern']
+                              ">
+                            Please enter a valid email.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mb-3 position-relative">
+                        <input type="text" class="form-control p-3 input-box pincode-input" formControlName="pincode"
+                          appAcceptOnlyDigit maxlength="6" placeholder="Area/Pincode" />
+                        <div *ngIf="
+                        campaignForm?.get('pincode')?.invalid &&
+                              (campaignForm?.get('pincode')?.dirty ||
+                              campaignForm?.get('pincode')?.touched)
+                            " class="error-message px-3">
+                          <div *ngIf="
+                          campaignForm?.get('pincode')?.errors?.[
+                                  'required'
+                                ]
+                              ">
+                            Pincode number field is required.
+                          </div>
+                          <div *ngIf="
+                          campaignForm?.get('pincode')?.errors?.[
+                                  'pattern'
+                                ] ||
+                                campaignForm?.get('pincode')?.errors?.[
+                                  'maxlength'
+                                ] ||
+                                campaignForm?.get('pincode')?.errors?.[
+                                  'minlength'
+                                ]
+                              ">
+                            Please enter a valid Pincode number.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                      <input type="checkbox" class="form-check-input custom-checkbox" id="agree_to_terms"
+                        formControlName="agree_to_terms" />
+
+                      <label class="form-check-label cursor-pointer" for="agree_to_terms">
+                        <small class="mt-4 term-and-conditions">
+                          I Agree to platform’s
+                          <span class="text-primary">
+                            <a class="text-decoration-none" href=" https://www.renewbuyinsurance.com/terms-conditions"
+                              target="_blank">T&C</a>
+                          </span>
+                          and
+                          <span class="text-primary"><a class="text-decoration-none"
+                              href="https://www.renewbuyinsurance.com/privacy-policy" target="_blank">Privacy
+                              Policy</a></span></small>
+                      </label>
+                    </div>
+                    <div class="mb-3">
+                      <div class="recaptcha-box" (click)="onCheckboxClick()">
+                        <div class="left-wrapper">
+                          <div class="checkbox" [class.checked]="checkboxChecked"></div>
+                          <span class="label">Verify you are human</span>
+                        </div>
+
+                        <div class="right-wrapper">
+                          <img class="logo" src="https://www.gstatic.com/recaptcha/api2/logo_48.png" />
+
+                          <div class="text-wrapper">
+                            <span class="recaptcha-text">reCAPTCHA</span>
+                            <span class="terms-text">Privacy - Terms</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mx-0 mb-3">
+                      @if (!isWait) {
+                      <button class="btn button-radius" [ngClass]="{
+                            'submit-disabled-btn': campaignForm.invalid|| checkboxChecked === false
+                          }" type="submit">
+                        Get Your Free Quote
+                      </button>
+                      } @else {
+                      <button [disabled]="true" class="btn button-radius">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        Processing....
+                      </button>
+                      }
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-section col-lg-8 mb-4 md:mb-0">
+            <div *ngIf="!isMobile" class="d-sm-flex">
+              <img src="../../../../rb_assets/assets/insurance/healthinsurance.svg
+                  " class="rounded mx-auto d-block padding-left" alt="...">
+            </div>
+            <div *ngIf="isMobile" class="d-sm-flex ">
+              <img src="../../../../rb_assets/assets/insurance/healthinsurance.svg
+                  " class="rounded mx-auto d-block padding-left w-75" alt="...">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OTP Verification Modal -->
+<app-otp-verification *ngIf="isOtpPopUpOpen" [isOtpPopOpen]="isOtpPopUpOpen"
+  [mobileNumber]="campaignForm.get('contactNumber')?.value" (closeOtpPopUp)="closeOtpModal($event)"
+  [formDataResponse]="customerData" (isOtpVerified)="getVerifyOtpStatus($event)" [isCampaignPage]="true">
+</app-otp-verification>

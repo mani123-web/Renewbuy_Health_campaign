@@ -1,0 +1,455 @@
+<div class="container car-insurance-container">
+    <app-health-campaign-form [isAnimation]="false"></app-health-campaign-form>
+    <div class="row justify-content-between align-items-lg-center">
+        <section class="section partners">
+            <div class="container">
+                <div class="section-title">
+                    <h2><strong>Trusted by Leading Insurers</strong></h2>
+                    <p>We partner with India's top insurance providers to bring you the best coverage options</p>
+                </div>
+
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/Icici_Lombard_db82b6db93_d5db4ee78b.png"
+                            alt="ICICI Lombard" class="partner-logo w-75">
+                        <h3 class="partner-name">ICICI Lombard</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/HDFC_cb356ed9a4.jpeg" alt="HDFC ERGO"
+                            class="partner-logo">
+                        <h3 class="partner-name">HDFC ERGO</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/Star_Health_and_Allied_Insurance_svg_e12bf6bac7.png"
+                            alt="Star Health" class="partner-logo">
+                        <h3 class="partner-name">Star Health</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/images_f8d120960d.jpg"
+                            alt="Bajaj Allianz" class="partner-logo">
+                        <h3 class="partner-name">Bajaj Allianz</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/Relience_0806169339_5113467d39.png"
+                            alt="Reliance General" class="partner-logo w-75">
+                        <h3 class="partner-name">Reliance General</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/niva_Bupa_a8bee966d4.webp"
+                            alt="Max Bupa" class="partner-logo">
+                        <h3 class="partner-name">Niva Bupa</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/manipal_logo_0e2e96f904.png"
+                            alt="ManipalCigna" class="partner-logo w-75">
+                        <h3 class="partner-name">ManipalCigna</h3>
+                    </div>
+                    <div class="partner-card">
+                        <img src="https://renewbuy-cms.s3.ap-south-1.amazonaws.com/galaxy_health_89febe9ec6.jpg"
+                            alt="Galaxy Health" class="partner-logo custom-width">
+                        <h3 class="partner-name">Galaxy Health</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section">
+            <div class="container">
+                <!-- Modified section header with contact link adjacent to heading -->
+                <div class="section-header">
+                    <div class="section-heading">
+                        <h2><strong>Why Choose Our Health Insurance?</strong></h2>
+                        <p>Backed by leading insurer partners and a dedicated support team, we help you choose the right
+                            plan with complete guidance at every step.</p>
+                    </div>
+                    <div class="contact-link-container">
+                        <a href="tel:18004197852" class="contact-link">
+                            <i>📞</i> Contact us for more queries<span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3><strong>Smart Plan Suggestions</strong></h3>
+                        <p>Get personalised plan recommendations based on your needs so you choose the most suitable
+                            policy with confidence.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3><strong>Wide Product Range</strong></h3>
+                        <p>Explore multiple plans from leading insurers in one place, giving you more choice and better
+                            comparison.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h3><strong>Customisable Coverage</strong></h3>
+                        <p>Select features and add-ons that fit your requirements so your policy works exactly the way
+                            you need it to.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏥</div>
+                        <h3><strong>Quality Healthcare Access</strong></h3>
+                        <p>Access strong cashless networks and top-rated hospitals to ensure timely and trusted medical
+                            care.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛟</div>
+                        <h3><strong>End-to-End Support</strong></h3>
+                        <p>Receive complete assistance from plan selection to claim settlement, making your experience
+                            seamless and stress-free.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3><strong>GST Advantage</strong></h3>
+                        <p>Pay no GST on your premium when you buy through us, helping you save more instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section class="section-plan plans">
+            <div class="container">
+                <div class="section-title">
+                    <h2><strong>Popular Health Insurance Plans</strong></h2>
+                    <p>Choose from our most popular health insurance plans designed for different needs</p>
+                </div>
+                <!--plan tab  updated-->
+                <div class="plans-tabs">
+                    <button type="button" class="tab-btn" [class.active]="selectedTab === 'basic'"
+                        (click)="selectTab('Basic Plan')">
+                        Basic
+                    </button>
+                    <button type="button" class="tab-btn" [class.active]="selectedTab === 'elder'"
+                        (click)="selectTab('Elder')">
+                        Elder
+                    </button>
+                    <button type="button" class="tab-btn" [class.active]="selectedTab === 'global'"
+                        (click)="selectTab('Global')">
+                        Global
+                    </button>
+                </div>
+                <div class="plans-grid" *ngIf="selectedTab === 'basic'">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>ICICI Lombard Elevate</strong></h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹499<span class="plan-period">/month</span>
+                            </div>
+                            <p>For Basic protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage:₹5 Lakh</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Single pvt AC Room</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>₹1 lakh No Claim Bonus</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Unlimited Restoration of cover</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Niva Bupa ReAssure 3.0</strong></h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹498<span class="plan-period">/month</span>
+                            </div>
+                            <p>For Basic Protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Inclusive of 5% online discount</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage: ₹5 Lakh</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>₹ 5 Lakh Renewal bonus</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Unlimited Restoration of cover</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Manipal Cigna Sarvah</strong></h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹367<span class="plan-period">/year</span>
+                            </div>
+                            <p>For Basic protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage:₹5 Lacs to ₹3 Crore.</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Single Private A/C Room ICU</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Pre Medical Expenses
+                                    Up to 90 Days</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Post Medical Expenses Up to 180 Days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="plans-grid" *ngIf="selectedTab === 'elder'">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong> Cigna Prime Senior Manipal</strong> </h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹1582<span class="plan-period">/month</span>
+                            </div>
+                            <p>For Senior protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage:5 Lacs to 3 Crore</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Cashless health check-up available</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>10% Cumulative Bonus Added Annually </span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Any room category available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Star Health Red Carpet</strong></h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹1,167<span class="plan-period">/month</span>
+                            </div>
+                            <p>For Senior protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage: ₹5 Lakh</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Single Private AC Room</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>₹2.5 lakh No Claim Bonus</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Unlimited Restoration of cover</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Niva Bupa Senior First</strong> </h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹1,752<span class="plan-period">/month</span>
+                            </div>
+                            <p>For senior protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage: ₹5 Lakh</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Single Private AC room</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>₹ 5 Lakh Renewal bonus </span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Unlimited Restoration of cover</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="plans-grid" *ngIf="selectedTab === 'global'">
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Manipal Cigna Lifetime Global</strong>
+                            </h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹1432<span class="plan-period">/month</span>
+                            </div>
+                            <p>For global protection </p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage: 50 Lakh to 3 Crores</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Any Room Category</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Unlimited Restoration</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Premium Waiver</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>HDFC ERGO Optima Global</strong></h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹1858<span class="plan-period">/month</span>
+                            </div>
+                            <p>For global protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>4X Coverage</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Global Coverage</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Restore Benefit</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Discounts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h3><strong>Reliance General GI Health Global </strong>
+                            </h3>
+                            &nbsp;
+                            <div class="plan-price">
+                                <h6>Starting from</h6>₹514<span class="plan-period">/month</span>
+                            </div>
+                            <p>For global protection</p>
+                        </div>
+                        <div class="plan-features">
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Coverage: Up to USD 1 Million</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>1,2 & 3 years policy period cover</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Life time renewability</span>
+                            </div>
+                            <div class="plan-feature">
+                                <i>✓</i> <span>Cashless hospital over worldwide</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="plan-footer">
+                    <button type="button" class="btn w-25" (click)="onBuyNow()">View More Plans</button>
+                </div>
+            </div>
+        </section>
+        <!-- Benefits Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2><strong>Benefits of Health Insurance</strong></h2>
+                    <p>Our trusted partner network and 24/7 customer support ensure easier claims, better coverage and
+                        stress-free healthcare experience.
+                    </p>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Cashless Hospitalisation: &nbsp;</strong>
+                            Get treatment at network hospitals without paying upfront; the insurer settles bills
+                            directly.
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium">
+                            <strong>Pre & Post-Hospitalisation Cover:&nbsp;</strong>
+                            Medical expenses before admission (diagnostics, consultations) and after discharge
+                            (follow-up tests, medicines) are covered.
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>No-Claim Bonus:&nbsp;</strong>Your sum insured
+                            increases
+                            every claim-free year.</div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Pre-Existing Disease Cover:&nbsp;</strong>Coverage
+                            for
+                            pre-existing conditions begins after the applicable waiting period is completed.</div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Digital, Hassle-Free Claims:&nbsp;</strong>Submit
+                            and
+                            track claims easily through digital channels with faster processing and reduced paperwork.
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Tax Savings (80D):&nbsp;</strong>Premiums paid
+                            qualify
+                            for tax deductions under Section 80D of the Income Tax Act.</div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Unlimited Reset:&nbsp;</strong>Your sum insured is
+                            restored multiple times during the policy year, depending on the plan.</div>
+                    </div>
+                    <div class="d-flex gap-3 p-3 bg-white rounded-3 shadow mb-2">
+                        <div class="fs-4 text-primary-custom lh-1">✓</div>
+                        <div class="text-dark fs-6 fw-medium"><strong>Health & Renewal Rewards:&nbsp;</strong>Earn
+                            wellness
+                            points or renewal discounts for maintaining a healthy and active lifestyle.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2><strong>Secure Your Health Today</strong></h2>
+                <p>Don't wait for a medical emergency to think about health insurance. Compare plans and get covered
+                    now
+                    to
+                    protect yourself and your family from unexpected medical expenses.</p>
+                <a class="btn" (click)="onGetInstantQuote()">
+                    GET INSTANT QUOTE
+                </a>
+            </div>
+        </section>
+        @if (showInstantQuoteForm) {
+        <div class="form-modal-overlay" (click)="onFormClose()">
+            <app-health-campaign-get-instant-quote-form [formMode]="formMode" (formSubmit)="onFormSubmit($event)"
+                (formClose)="onFormClose()">
+            </app-health-campaign-get-instant-quote-form>
+        </div>
+        }
+    </div>
+</div>
